@@ -1,0 +1,7 @@
+{
+  "extName": { "message": "Shamsi Dator – Jalali dates on every page" },
+  "extShortName": { "message": "Shamsi Dator" },
+  "extDescription": {
+    "message": "Shows Gregorian dates on web pages in the Jalali (Shamsi/Persian) calendar. Hover to see the original."
+  }
+}
