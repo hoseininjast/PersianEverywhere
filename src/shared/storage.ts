@@ -7,10 +7,20 @@ export async function loadSettings(): Promise<Settings> {
   return normalizeSettings(r[KEY]);
 }
 
-export async function saveSettings(patch: Partial<Settings>): Promise<Settings> {
-  const next = normalizeSettings({ ...(await loadSettings()), ...patch });
-  await chrome.storage.sync.set({ [KEY]: next });
-  return next;
+let queue: Promise<unknown> = Promise.resolve();
+
+/**
+ * Merge `patch` into the stored settings. Saves run one after another, so
+ * two quick changes (e.g. a select and a toggle) can't overwrite each other.
+ */
+export function saveSettings(patch: Partial<Settings>): Promise<Settings> {
+  const run = queue.then(async () => {
+    const next = normalizeSettings({ ...(await loadSettings()), ...patch });
+    await chrome.storage.sync.set({ [KEY]: next });
+    return next;
+  });
+  queue = run.catch(() => undefined);
+  return run;
 }
 
 export function onSettingsChanged(cb: (s: Settings) => void): void {
