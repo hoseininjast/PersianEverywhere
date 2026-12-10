@@ -43,7 +43,11 @@ The code in `src/core` must stay free of browser-extension APIs so it can be uni
 
 1. Add the pattern to `src/core/detector.ts`. Reuse the `LEFT`/`RIGHT` boundary guards.
 2. Add tests: the new format, near-misses that must *not* match, and overlaps with existing formats.
-3. Add an example to `demo/index.html` and to the format list in both READMEs.
+3. Add an example to `demo/index.html` and to the format table in both READMEs.
+
+## Images
+
+The README and store images are rendered from `docs/scenes/*.html` with headless Chrome: run `npm run images` after a UI change. Set `CHROME=/path/to/chrome` if Chrome isn't installed in the usual place. Don't edit the PNGs by hand.
 
 ## Translations
 
