@@ -14,7 +14,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm test",
-    "lint:firefox": "web-ext lint --source-dir dist/firefox --self-hosted=false"
+    "lint:firefox": "web-ext lint --source-dir dist/firefox --self-hosted=false",
+    "images": "node scripts/build.mjs && node scripts/render-images.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",

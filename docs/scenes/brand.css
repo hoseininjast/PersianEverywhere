@@ -1,0 +1,62 @@
+/* Shared look for the rendered README / store images. */
+@font-face { font-family: 'Vazirmatn'; src: local('Vazirmatn'), local('Vazirmatn Regular'); }
+:root {
+  --orange: #ea580c;
+  --deep: #9a2c0a;
+  --sun: #ffecb3;
+  --ink: #1c1917;
+  --muted: #78716c;
+  --cream: #fff7ed;
+  --peach: #ffedd5;
+  --fa: 'Vazirmatn', 'Geeza Pro', Tahoma, sans-serif;
+  --ui: -apple-system, 'SF Pro Display', 'Segoe UI', Inter, Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--ui); color: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; }
+.fa { font-family: var(--fa); }
+.bg-warm {
+  background:
+    radial-gradient(900px 520px at 88% -10%, rgba(251, 146, 60, .35), transparent 60%),
+    radial-gradient(700px 500px at -5% 110%, rgba(234, 88, 12, .18), transparent 60%),
+    linear-gradient(180deg, var(--cream), var(--peach));
+}
+.bg-night {
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(251, 146, 60, .28), transparent 60%),
+    radial-gradient(700px 500px at 0% 110%, rgba(234, 88, 12, .22), transparent 60%),
+    linear-gradient(180deg, #1c1310, #120c0a);
+  color: #fdf6ee;
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 14px 22px; border-radius: 999px;
+  background: #fff; box-shadow: 0 10px 30px rgba(154, 44, 10, .15), 0 1px 0 rgba(0,0,0,.04);
+  font-size: 26px; font-weight: 600;
+}
+.chip .from { color: var(--muted); font-weight: 500; }
+.chip .arrow { color: var(--orange); }
+.chip .to { font-family: var(--fa); color: var(--deep); }
+.window {
+  border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 30px 60px rgba(60, 20, 5, .22), 0 0 0 1px rgba(0,0,0,.06);
+}
+.window .bar {
+  height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px;
+  background: #f5f5f4; border-bottom: 1px solid #e7e5e4;
+}
+.window .bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.window .bar i:nth-child(1) { background: #ff5f57; }
+.window .bar i:nth-child(2) { background: #febc2e; }
+.window .bar i:nth-child(3) { background: #28c840; }
+.window .bar .url {
+  margin-left: 14px; flex: 1; height: 24px; border-radius: 7px; background: #fff;
+  border: 1px solid #e7e5e4; font-size: 12px; color: #78716c; display: flex; align-items: center; padding: 0 10px;
+}
+.window iframe { border: 0; display: block; width: 100%; }
+.label {
+  display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: 6px;
+}
+.label.before { background: #e7e5e4; color: #57534e; }
+.label.after { background: var(--orange); color: #fff; }

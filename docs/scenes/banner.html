@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  body { width: 1280px; height: 640px; display: grid; grid-template-columns: 1fr 500px; align-items: center; padding: 0 72px; gap: 40px; }
+  .logo { width: 132px; height: 132px; filter: drop-shadow(0 18px 30px rgba(154,44,10,.35)); }
+  h1 { font-size: 76px; line-height: 1; margin: 26px 0 6px; letter-spacing: -0.03em; }
+  .fa-title { font-family: var(--fa); font-size: 40px; font-weight: 700; color: var(--deep); margin: 0; text-align: left; }
+  p.tag { font-size: 25px; color: #44403c; margin: 18px 0 0; max-width: 560px; line-height: 1.35; }
+  .pills { display: flex; gap: 10px; margin-top: 28px; }
+  .pills span { font-size: 15px; font-weight: 600; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.7); border: 1px solid rgba(154,44,10,.15); color: #57534e; }
+  .cards { display: grid; gap: 18px; }
+  .card { background: #fff; border-radius: 18px; padding: 18px 24px; box-shadow: 0 16px 40px rgba(154,44,10,.14), 0 0 0 1px rgba(154,44,10,.06); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
+  .card:nth-child(1) { transform: translateX(-26px) rotate(-1.5deg); }
+  .card:nth-child(2) { transform: translateX(22px); }
+  .card:nth-child(3) { transform: translateX(-8px) rotate(1.2deg); }
+  .card .from { font: 500 19px ui-monospace, Menlo, monospace; color: var(--muted); }
+  .card .arrow { color: var(--orange); font-size: 24px; font-weight: 700; }
+  .card .to { font-family: var(--fa); font-size: 24px; font-weight: 700; color: var(--deep); text-align: right; direction: rtl; }
+</style></head>
+<body class="bg-warm">
+  <div>
+    <img class="logo" src="../images/logo.svg" alt="">
+    <h1>Shamsi Dator</h1>
+    <p class="fa-title" dir="rtl">شمسی‌دیتور</p>
+    <p class="tag">Every Gregorian date on the web, shown in the Jalali (Shamsi) calendar.</p>
+    <div class="pills"><span>Chrome</span><span>Firefox</span><span>Open source · MIT</span><span>Zero tracking</span></div>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="from">Dec 8, 2026</span><span class="arrow">→</span><span class="to">۱۷ آذر ۱۴۰۵</span></div>
+    <div class="card"><span class="from">2026-12-25</span><span class="arrow">→</span><span class="to">۱۴۰۵/۱۰/۰۴</span></div>
+    <div class="card"><span class="from">21 Mar 2027</span><span class="arrow">→</span><span class="to">۱ فروردین ۱۴۰۶</span></div>
+  </div>
+</body></html>

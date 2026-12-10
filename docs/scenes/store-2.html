@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  body { width: 1280px; height: 800px; padding: 56px 80px; display: grid; grid-template-columns: 1fr 364px; gap: 72px; align-items: center; }
+  h1 { font-size: 50px; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 22px; }
+  h1 em { font-style: normal; color: var(--orange); }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  li { font-size: 21px; color: #44403c; display: flex; gap: 14px; align-items: baseline; }
+  li b { color: var(--ink); }
+  li::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); transform: translateY(-2px); }
+  .popup { border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px rgba(60,20,5,.25), 0 0 0 1px rgba(0,0,0,.06); background: #fff; }
+  .popup iframe { width: 364px; height: 594px; border: 0; display: block; }
+</style></head>
+<body class="bg-warm">
+  <div>
+    <h1>One click<br>to <em>control it</em>.</h1>
+    <ul>
+      <li><span><b>Today in Jalali</b> at a glance</span></li>
+      <li><span><b>Off for this site</b>: original dates come back instantly</span></li>
+      <li><span><b>Format, digits and month names</b> right in the popup</span></li>
+      <li><span><b>Two-way converter</b>: Gregorian ⇄ Jalali</span></li>
+    </ul>
+  </div>
+  <div class="popup"><iframe src="/popup/index.html?tab=https://github.com/"></iframe></div>
+</body></html>
