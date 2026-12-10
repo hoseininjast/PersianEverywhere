@@ -6,14 +6,15 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/build.mjs --watch",
     "build": "node scripts/build.mjs",
     "package": "node scripts/build.mjs && node scripts/package.mjs",
+    "demo": "node scripts/build.mjs && node scripts/demo-server.mjs",
     "icons": "node scripts/make-icons.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "lint:firefox": "web-ext lint --source-dir dist/firefox --self-hosted=false"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",
@@ -21,6 +22,7 @@
     "jsdom": "^27.0.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "web-ext": "^10.9.0"
   }
 }
