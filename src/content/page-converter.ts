@@ -49,9 +49,7 @@ const SKIP_TAGS = new Set([
 /** Same rules as a selector, for checking the ancestors of a mutated node. */
 const SKIP_SELECTOR = [
   ...SKIP_TAGS,
-  '[contenteditable=""]',
-  '[contenteditable="true"]',
-  '[contenteditable="plaintext-only"]',
+  '[contenteditable]:not([contenteditable="false" i])',
   '[data-shamsi-dator="off"]',
   // Code views that don't use <code>/<pre>.
   '.blob-code',
@@ -68,7 +66,13 @@ interface TextRecord {
   original: string;
   converted: string;
   segments: Segment[];
-  ranges: Range[];
+  /**
+   * Highlight ranges. StaticRange on purpose: browsers update every *live*
+   * Range on every DOM mutation, which becomes quadratic with thousands of
+   * converted dates. Records are dropped as soon as their text changes, so
+   * static ranges never go stale for long.
+   */
+  ranges: AbstractRange[];
 }
 
 export interface PageConverterOptions {
@@ -168,6 +172,9 @@ export class PageConverter {
   private onMutations(records: MutationRecord[]): void {
     for (const r of records) {
       if (r.type === 'characterData') {
+        // Skip the echo of our own writes.
+        const rec = this.records.get(r.target as Text);
+        if (rec && rec.converted === (r.target as Text).data) continue;
         this.enqueue(r.target);
       } else {
         r.addedNodes.forEach((n) => this.enqueue(n));
@@ -199,7 +206,10 @@ export class PageConverter {
         if (next.done) break;
         this.pending.delete(next.value);
         this.walker = this.walkerFor(next.value);
-        if (!this.walker) continue;
+        if (!this.walker) {
+          if ((++n & 63) === 0 && performance.now() > deadline) break;
+          continue;
+        }
       }
       const node = this.walker.nextNode();
       if (!node) {
@@ -243,7 +253,8 @@ export class PageConverter {
   }
 
   private isSkipped(el: Element): boolean {
-    return el.closest(SKIP_SELECTOR) !== null || isEditable(el);
+    // SKIP_SELECTOR covers contenteditable ancestors too.
+    return this.doc.designMode === 'on' || el.closest(SKIP_SELECTOR) !== null;
   }
 
   private processElement(el: Element): void {
@@ -267,13 +278,14 @@ export class PageConverter {
 
   private write(node: Text, original: string, converted: string, segments: Segment[]): void {
     node.data = converted;
-    const ranges = segments.map((s) => {
-      const r = this.doc.createRange();
-      r.setStart(node, s.start);
-      r.setEnd(node, s.end);
-      return r;
-    });
-    for (const r of ranges) this.highlight?.add(r);
+    const ranges: AbstractRange[] = [];
+    if (this.highlight) {
+      for (const s of segments) {
+        const r = new StaticRange({ startContainer: node, startOffset: s.start, endContainer: node, endOffset: s.end });
+        ranges.push(r);
+        this.highlight.add(r);
+      }
+    }
     this.records.set(node, { original, converted, segments, ranges });
     if (node.parentElement) this.convertedParents.add(node.parentElement);
   }
@@ -348,10 +360,14 @@ export class PageConverter {
         if (child.nodeType !== Node.TEXT_NODE) continue;
         const rec = this.records.get(child as Text);
         if (!rec || rec.converted !== (child as Text).data) continue;
-        for (let i = 0; i < rec.ranges.length; i++) {
-          for (const rect of rec.ranges[i]!.getClientRects()) {
+        // A live Range only for the hovered element, only while hovering.
+        const range = this.doc.createRange();
+        for (const seg of rec.segments) {
+          range.setStart(child, seg.start);
+          range.setEnd(child, seg.end);
+          for (const rect of range.getClientRects()) {
             if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
-              return { text: rec.segments[i]!.original, rect };
+              return { text: seg.original, rect };
             }
           }
         }
@@ -368,11 +384,14 @@ export class PageConverter {
   }
 }
 
+/**
+ * Is this element an editing host? Checked by attribute on purpose:
+ * `isContentEditable` makes Chrome recompute styles, which turns into a
+ * full style recalc per call while the page is changing.
+ */
 function isEditable(el: Element): boolean {
-  const he = el as HTMLElement;
-  if (typeof he.isContentEditable === 'boolean') return he.isContentEditable;
-  const ce = el.closest('[contenteditable]');
-  return ce !== null && ce.getAttribute('contenteditable') !== 'false';
+  const v = el.getAttribute('contenteditable');
+  return v !== null && v.toLowerCase() !== 'false';
 }
 
 function textNodesIn(doc: Document, root: Node): Text[] {
