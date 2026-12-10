@@ -1,0 +1,26 @@
+{
+  "name": "shamsi-dator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser extension that converts Gregorian dates on web pages to the Jalali (Shamsi) calendar.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build.mjs --watch",
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs && node scripts/package.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "fflate": "^0.8.4",
+    "jsdom": "^27.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
