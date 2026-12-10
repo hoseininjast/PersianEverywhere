@@ -298,9 +298,9 @@ export class PageConverter {
     for (const t of texts) if (this.processText(t)) converted = true;
     if (converted) return;
 
-    const rendered = renderMatch(parsed, this.settings);
     const visible = texts.map((t) => t.data).join('');
     if (texts.length === 1 && isYearlessDate(visible)) {
+      const rendered = renderMatch({ date: parsed.date }, this.settings);
       // "Dec 8" / "on Dec 8": the year is known from the attribute.
       const t = texts[0]!;
       const m = /^(\s*(?:on\s+)?)(.*?)(\s*)$/is.exec(t.data)!;
@@ -310,7 +310,8 @@ export class PageConverter {
       this.write(t, t.data, text, [{ start, end: start + rendered.length, original: m[2]!, converted: rendered }]);
     } else {
       // Relative text ("3 days ago"): leave it, show the Jalali date on hover.
-      this.elementTips.set(el, rendered);
+      const time = parsed.time ? { hour: parsed.time.hour, minute: parsed.time.minute } : undefined;
+      this.elementTips.set(el, renderMatch({ date: parsed.date, ...(time ? { time } : {}) }, this.settings));
     }
   }
 
@@ -330,8 +331,14 @@ export class PageConverter {
     if (!this.settings.underline || typeof CSS === 'undefined' || !CSS.highlights || typeof Highlight === 'undefined') {
       return;
     }
-    this.highlight = new Highlight();
-    CSS.highlights.set(HIGHLIGHT_NAME, this.highlight);
+    try {
+      this.highlight = new Highlight();
+      CSS.highlights.set(HIGHLIGHT_NAME, this.highlight);
+    } catch {
+      // Some engines don't let an isolated content-script world register
+      // highlights; dates still convert, just without the underline.
+      this.highlight = null;
+    }
   }
 
   /** What to show for the pointer at (x, y) over `target`, if anything. */
