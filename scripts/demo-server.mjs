@@ -1,4 +1,4 @@
-// Serves dist/chrome plus demo/ on http://localhost:5178 with a chrome.* shim
+// Serves dist/chrome plus demo/ and docs/ on http://localhost:5178 with a chrome.* shim
 // injected into every page, so the extension can be tried without installing.
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const PORT = Number(process.env.PORT || 5178);
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const SHIM = '<script src="/demo/chrome-shim.js"></script>';
 
 function resolve(urlPath) {
   const p = normalize(decodeURIComponent(urlPath)).replace(/^(\.\.[/\\])+/, '');
   if (p === '/' || p === '\\') return join(root, 'demo/index.html');
-  if (p.startsWith('/demo/')) return join(root, p);
+  if (p.startsWith('/demo/') || p.startsWith('/docs/')) return join(root, p);
   return join(root, 'dist/chrome', p);
 }
 

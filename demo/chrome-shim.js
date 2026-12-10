@@ -33,7 +33,13 @@
       onChanged: { addListener: (fn) => listeners.add(fn) },
     },
     runtime: {
-      getManifest: () => ({ version: 'demo' }),
+      getManifest: () => {
+        // The built manifest is served next to the pages.
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', '/manifest.json', false);
+        xhr.send();
+        return JSON.parse(xhr.responseText);
+      },
       openOptionsPage: () => window.open('/options/index.html', '_blank'),
     },
     tabs: {
