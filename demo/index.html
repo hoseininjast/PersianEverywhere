@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shamsi Dator demo</title>
+    <style>
+      body { font: 15px/1.6 system-ui, sans-serif; margin: 0; display: grid; grid-template-columns: 1fr 364px; min-height: 100vh; }
+      main { padding: 24px 32px; max-width: 760px; }
+      aside { border-left: 1px solid #ddd; background: #fafafa; padding: 12px; }
+      aside iframe { width: 340px; height: 640px; border: 1px solid #ddd; border-radius: 12px; background: #fff; }
+      section { margin-bottom: 18px; }
+      h2 { font-size: 15px; margin: 0 0 6px; color: #555; }
+      table { border-collapse: collapse; } td, th { border: 1px solid #ddd; padding: 4px 8px; text-align: left; }
+      .overflow { width: 220px; overflow: hidden; white-space: nowrap; border: 1px dashed #bbb; padding: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Shamsi Dator demo page</h1>
+      <p>This page loads the built content script. Hover a converted date to see the original.</p>
+
+      <section>
+        <h2>Formats</h2>
+        <ul>
+          <li>ISO: 2026-12-08, with time 2026-12-08T10:30:00 and zoned 2026-12-08T07:00:00Z</li>
+          <li>Month first: Dec 8, 2026 · December 8th 2026 · Tue, Dec. 8, 2026</li>
+          <li>Day first: 8 December 2026 · 8th of Dec, 2026 · 08-Dec-2026</li>
+          <li>Numeric: 12/25/2026 · 25/12/2026 · ambiguous 12/08/2026 · dotted 08.12.2026</li>
+          <li>Nowruz edge: 2025-03-20 is the last day of 1403, 2025-03-21 is Nowruz 1404</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Left alone</h2>
+        <ul>
+          <li>Relative: 3 days ago · yesterday · in 5 minutes</li>
+          <li>Yearless text: Dec 8</li>
+          <li>Jalali already: 1405/09/17</li>
+          <li>Code: <code>2026-12-08</code></li>
+          <li>Input: <input value="2026-12-08" /></li>
+          <li>Editable: <span contenteditable="true">2026-12-08</span></li>
+          <li>URL: https://example.com/2026/12/08/post</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>datetime attributes</h2>
+        <p>
+          &lt;time&gt; with yearless text: <time datetime="2026-12-08T09:00:00Z">Dec 8</time><br />
+          Relative-time (shadow DOM, relative text, hover it): <relative-time id="rt" datetime="2026-12-05T12:00:00Z"></relative-time><br />
+          Relative-time (shadow DOM, "on Dec 1"): <relative-time id="rt2" datetime="2026-12-01T12:00:00Z"></relative-time>
+        </p>
+      </section>
+
+      <section>
+        <h2>Dynamic content</h2>
+        <button id="add">Add 200 rows</button>
+        <button id="mutate">Change text of first row</button>
+        <table><tbody id="rows"><tr><td>Row 0</td><td>Dec 8, 2026</td></tr></tbody></table>
+      </section>
+
+      <section>
+        <h2>Clipped container (tooltip must not be clipped)</h2>
+        <div class="overflow">Created on 2026-12-08 by somebody with a long name</div>
+      </section>
+
+      <p dir="rtl" lang="fa">متن فارسی با تاریخ میلادی 2026-12-08 در میان جمله.</p>
+    </main>
+    <aside>
+      <iframe src="/popup/index.html?tab=https://github.com/" title="Popup"></iframe>
+      <p><a href="/options/index.html" target="_blank">Open options page</a></p>
+    </aside>
+
+    <script>
+      // Simulate GitHub's <relative-time>: renders text into an open shadow root.
+      customElements.define('relative-time', class extends HTMLElement {
+        connectedCallback() {
+          const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
+          root.textContent = this.id === 'rt' ? '5 days ago' : 'on Dec 1';
+        }
+      });
+      let n = 1;
+      document.getElementById('add').onclick = () => {
+        const rows = document.getElementById('rows');
+        for (let i = 0; i < 200; i++, n++) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>Row ${n}</td><td>${new Date(Date.UTC(2026, 0, 1) + n * 864e5).toISOString().slice(0, 10)}</td>`;
+          rows.append(tr);
+        }
+      };
+      document.getElementById('mutate').onclick = () => {
+        document.querySelector('#rows td:last-child').firstChild.data = 'Mar 21, 2025';
+      };
+    </script>
+    <link rel="stylesheet" href="/content.css" />
+    <script src="/content.js"></script>
+  </body>
+</html>
