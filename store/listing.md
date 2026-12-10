@@ -1,8 +1,15 @@
 # Store listing text
 
 Copy-paste material for the Chrome Web Store and Firefox Add-ons (AMO).
-Screenshots: run `npm run demo`, open http://localhost:5178 and capture the
-page and popup at 1280×800 (Chrome) / any size (AMO).
+Images are in `store/images/` (rendered by `npm run images`):
+
+| File | Use |
+| --- | --- |
+| `screenshot-1-pages.png`, `screenshot-2-popup.png`, `screenshot-3-options.png` | Screenshots, 1280×800 (Chrome and AMO) |
+| `promo-small-440x280.png` | Chrome small promo tile |
+| `marquee-1400x560.png` | Chrome marquee promo tile |
+| `../public/icons/icon-128.png` | Store icon |
+| `../docs/images/banner.png` | GitHub social preview (Settings → Social preview) |
 
 ---
 
