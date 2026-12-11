@@ -14,10 +14,10 @@ function resolve(urlPath) {
   const p = normalize(decodeURIComponent(urlPath)).replace(/^(\.\.[/\\])+/, '');
   if (p === '/' || p === '\\') return join(root, 'demo/index.html');
   if (p.startsWith('/demo/') || p.startsWith('/docs/')) return join(root, p);
-  return join(root, 'dist/chrome', p);
+  return join(root, 'apps/extension/dist/chrome', p);
 }
 
-if (!existsSync(join(root, 'dist/chrome/manifest.json'))) {
+if (!existsSync(join(root, 'apps/extension/dist/chrome/manifest.json'))) {
   console.error('Run "npm run build" first.');
   process.exit(1);
 }

@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
 const SIZES = [16, 32, 48, 96, 128];
-const OUT = new URL('../public/icons/', import.meta.url);
+const OUT = new URL('../apps/extension/public/icons/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {

@@ -1,21 +1,26 @@
 {
-  "name": "shamsi-dator",
+  "name": "persian-everywhere",
   "version": "1.0.0",
   "private": true,
-  "description": "Browser extension that converts Gregorian dates on web pages to the Jalali (Shamsi) calendar.",
+  "description": "Persian Everywhere - monorepo with the Shamsi dates, Persian typing and RTL detection packages, plus the browser extension app.",
   "license": "MIT",
   "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "package": "node scripts/build.mjs && node scripts/package.mjs",
-    "demo": "node scripts/build.mjs && node scripts/demo-server.mjs",
+    "build": "npm run build -w apps/extension",
+    "build:packages": "npm run build -w @persian-everywhere/jalali-dates -w @persian-everywhere/text-fixer -w @persian-everywhere/rtl-detect",
+    "package": "npm run build && npm run package -w apps/extension",
+    "demo": "npm run build && node scripts/demo-server.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "typecheck": "tsc --noEmit",
+    "images": "npm run build && node scripts/render-images.mjs",
+    "test": "npm run test --workspaces --if-present",
+    "test:watch": "npm run test:watch --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
     "check": "npm run typecheck && npm test",
-    "lint:firefox": "web-ext lint --source-dir dist/firefox --self-hosted=false",
-    "images": "node scripts/build.mjs && node scripts/render-images.mjs"
+    "lint:firefox": "web-ext lint --source-dir apps/extension/dist/firefox --self-hosted=false"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",
@@ -25,5 +30,9 @@
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
     "web-ext": "^10.9.0"
+  },
+  "packageManager": "npm@10.9.0",
+  "engines": {
+    "node": ">=22"
   }
 }

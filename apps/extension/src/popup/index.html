@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Persian Everywhere</title>
+    <link rel="stylesheet" href="../shared/ui.css" />
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="/icons/icon-32.png" width="22" height="22" alt="" />
+      <h1>Persian Everywhere</h1>
+    </header>
+
+    <section class="today" aria-label="Today">
+      <div class="fa today-main" id="today-jalali"></div>
+      <div class="muted today-sub"><span id="today-numeric" class="fa"></span> · <span id="today-gregorian"></span></div>
+    </section>
+
+    <section class="card" aria-label="Modules">
+      <div class="site-label">Modules</div>
+      <label class="row">
+        <span>Jalali dates</span>
+        <span class="switch">
+          <input type="checkbox" id="m-jalaliDates" aria-label="Jalali dates" />
+          <span class="track"></span>
+        </span>
+      </label>
+      <label class="row">
+        <span>RTL &amp; Persian font</span>
+        <span class="switch">
+          <input type="checkbox" id="m-rtlDetect" aria-label="RTL and Persian font" />
+          <span class="track"></span>
+        </span>
+      </label>
+      <label class="row">
+        <span>Typing fixer</span>
+        <span class="switch">
+          <input type="checkbox" id="m-textFixer" aria-label="Typing fixer" />
+          <span class="track"></span>
+        </span>
+      </label>
+    </section>
+
+    <section class="card site">
+      <div class="site-text">
+        <div class="site-label">On this site</div>
+        <div class="site-host" id="site-host">—</div>
+        <div class="hint" id="site-hint" hidden></div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="site" aria-label="Run on this site" />
+        <span class="track"></span>
+      </label>
+    </section>
+
+    <section class="card quick" aria-label="Date settings">
+      <label class="row">
+        <span>Format</span>
+        <select id="pattern"></select>
+      </label>
+      <label class="row">
+        <span>Digits</span>
+        <select id="digits">
+          <option value="persian">Persian ۱۲۳</option>
+          <option value="latin">Latin 123</option>
+        </select>
+      </label>
+      <label class="row">
+        <span>Month names</span>
+        <select id="monthNames">
+          <option value="persian">Persian (آذر)</option>
+          <option value="finglish">Finglish (Azar)</option>
+        </select>
+      </label>
+      <label class="row">
+        <span>12/08/2026 means</span>
+        <select id="numericOrder">
+          <option value="auto">Guess from page</option>
+          <option value="mdy">Month/Day (US)</option>
+          <option value="dmy">Day/Month</option>
+          <option value="skip">Don't convert</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card converter" aria-label="Date converter">
+      <h2>Convert a date</h2>
+      <div class="conv-row">
+        <span class="conv-label">Gregorian</span>
+        <input type="date" id="g-date" min="1800-01-01" max="2300-12-31" aria-label="Gregorian date" />
+      </div>
+      <div class="conv-swap" aria-hidden="true">⇅</div>
+      <div class="conv-row">
+        <span class="conv-label">Jalali</span>
+        <div class="jalali-inputs">
+          <input type="number" id="j-year" min="1180" max="1680" aria-label="Jalali year" />
+          <select id="j-month" class="fa" aria-label="Jalali month"></select>
+          <input type="number" id="j-day" min="1" max="31" aria-label="Jalali day" />
+        </div>
+      </div>
+      <output id="conv-result" class="conv-result" aria-live="polite"></output>
+    </section>
+
+    <footer>
+      <button type="button" id="open-options">All settings…</button>
+      <span class="muted" id="version"></span>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

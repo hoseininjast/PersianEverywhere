@@ -1,7 +1,7 @@
-"""Regenerate tests/fixtures/*.json from two independent Python libraries.
+"""Regenerate packages/jalali-dates/tests/fixtures/*.json from two independent Python libraries.
 
 These fixtures are *reference data* for the converter tests, produced by code
-that shares nothing with src/core/jalali.ts:
+that shares nothing with packages/jalali-dates/src/jalali.ts:
 
   * jdatetime   (https://github.com/slashmili/python-jalali)
   * convertdate (https://github.com/fitnr/convertdate)
@@ -17,7 +17,7 @@ import pathlib
 import jdatetime
 from convertdate import persian
 
-OUT = pathlib.Path(__file__).resolve().parents[2] / "tests" / "fixtures"
+OUT = pathlib.Path(__file__).resolve().parents[2] / "packages" / "jalali-dates" / "tests" / "fixtures"
 OUT.mkdir(parents=True, exist_ok=True)
 
 years = []

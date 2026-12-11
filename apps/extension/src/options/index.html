@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Persian Everywhere – Settings</title>
+    <link rel="stylesheet" href="../shared/ui.css" />
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main>
+      <header class="head">
+        <img src="/icons/icon-48.png" width="40" height="40" alt="" />
+        <div>
+          <h1>Persian Everywhere</h1>
+          <p class="muted">Jalali dates, right-to-left direction and Persian typing fixes on every page.</p>
+        </div>
+        <span class="saved" id="saved" role="status" aria-live="polite"></span>
+      </header>
+
+      <section>
+        <h2>Modules</h2>
+        <label class="switch line">
+          <input type="checkbox" id="enabled-jalaliDates" />
+          <span class="track"></span>
+          <span>Jalali dates — show Gregorian dates in the Jalali calendar</span>
+        </label>
+        <label class="switch line">
+          <input type="checkbox" id="enabled-rtlDetect" />
+          <span class="track"></span>
+          <span>RTL &amp; Persian font — right-to-left direction for Persian text</span>
+        </label>
+        <label class="switch line">
+          <input type="checkbox" id="enabled-textFixer" />
+          <span class="track"></span>
+          <span>Typing fixer — Arabic ي/ك → ی/ک, digits and punctuation</span>
+        </label>
+      </section>
+
+      <section>
+        <h2>Jalali dates</h2>
+        <div class="preview-box">
+          <span class="muted">Preview for <code>Dec 8, 2026 10:30</code></span>
+          <div id="preview" class="preview"></div>
+        </div>
+        <fieldset class="presets" id="presets">
+          <legend class="sr-only">Format</legend>
+        </fieldset>
+        <label class="field">
+          <span>Custom pattern</span>
+          <input type="text" id="pattern" spellcheck="false" autocomplete="off" />
+        </label>
+        <p class="help">
+          Tokens: <code>yyyy</code> year, <code>yy</code> 2-digit year, <code>MMMM</code> month name,
+          <code>MM</code>/<code>M</code> month number, <code>dd</code>/<code>d</code> day,
+          <code>EEEE</code> weekday. Put literal text in single quotes.
+        </p>
+        <div class="grid">
+          <label class="field">
+            <span>Digits</span>
+            <select id="digits">
+              <option value="persian">Persian (۱۴۰۵)</option>
+              <option value="latin">Latin (1405)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Month and weekday names</span>
+            <select id="monthNames">
+              <option value="persian">Persian (آذر، سه‌شنبه)</option>
+              <option value="finglish">Finglish (Azar, Seshanbeh)</option>
+            </select>
+          </label>
+        </div>
+        <label class="switch line">
+          <input type="checkbox" id="showTime" />
+          <span class="track"></span>
+          <span>Keep the time for date-times such as <code>2026-12-08T10:30</code></span>
+        </label>
+        <label class="field">
+          <span>How to read ambiguous dates like <code>03/04/2026</code></span>
+          <select id="numericOrder">
+            <option value="auto">Guess: month first on English (US) pages, day first elsewhere</option>
+            <option value="mdy">Always month/day/year (US)</option>
+            <option value="dmy">Always day/month/year</option>
+            <option value="skip">Don't convert ambiguous dates</option>
+          </select>
+        </label>
+        <label class="switch line">
+          <input type="checkbox" id="underline" />
+          <span class="track"></span>
+          <span>Dotted underline under converted dates</span>
+        </label>
+        <label class="switch line">
+          <input type="checkbox" id="tooltip" />
+          <span class="track"></span>
+          <span>Show the original date on hover</span>
+        </label>
+        <label class="field">
+          <span>Excluded sites — one per line, dates there are left alone.</span>
+          <textarea id="jalali-excludedSites" rows="4" spellcheck="false" placeholder="example.com&#10;*.internal.example.org&#10;=www.example.net"></textarea>
+        </label>
+        <p class="help">
+          <code>example.com</code> covers the site and all its subdomains · <code>*.example.com</code> only
+          subdomains · <code>=www.example.com</code> exactly that host. You can also switch a site off from the
+          toolbar popup.
+        </p>
+      </section>
+
+      <section>
+        <h2>RTL &amp; Persian font</h2>
+        <label class="switch line">
+          <input type="checkbox" id="applyDirection" />
+          <span class="track"></span>
+          <span>Set <code>dir="rtl"</code> on predominantly Persian/Arabic text blocks</span>
+        </label>
+        <label class="switch line">
+          <input type="checkbox" id="applyFont" />
+          <span class="track"></span>
+          <span>Apply the Vazirmatn Persian font to Persian text</span>
+        </label>
+        <div class="grid">
+          <label class="field">
+            <span>Font family name</span>
+            <input type="text" id="fontFamily" spellcheck="false" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Minimum text length</span>
+            <input type="number" id="minTextLength" min="1" max="100" />
+          </label>
+        </div>
+        <p class="help">
+          Elements with an explicit <code>dir</code>, code blocks and editors are never changed. The font is
+          bundled locally; when it is not included in the build, the font option has no visible effect.
+        </p>
+        <label class="field">
+          <span>Excluded sites — one per line, nothing is changed there.</span>
+          <textarea id="rtl-excludedSites" rows="4" spellcheck="false" placeholder="github.com&#10;*.gitlab.com"></textarea>
+        </label>
+      </section>
+
+      <section>
+        <h2>Typing fixer</h2>
+        <label class="switch line">
+          <input type="checkbox" id="fixYehKaf" />
+          <span class="track"></span>
+          <span>Arabic yeh/kaf → Persian (ي → ی, ك → ک)</span>
+        </label>
+        <label class="field">
+          <span>Digits while typing</span>
+          <select id="fixerDigits">
+            <option value="persian">Convert to Persian (۱۲۳)</option>
+            <option value="latin">Convert to Latin (123)</option>
+            <option value="off">Leave digits alone</option>
+          </select>
+        </label>
+        <label class="switch line">
+          <input type="checkbox" id="fixPunctuation" />
+          <span class="track"></span>
+          <span>? → ؟ and , → ، (Persian question mark and comma)</span>
+        </label>
+        <div class="grid">
+          <label class="field">
+            <span>When to fix</span>
+            <select id="fixerMode">
+              <option value="on-space">While typing (after a space or punctuation)</option>
+              <option value="shortcut">Only with a keyboard shortcut</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Shortcut</span>
+            <input type="text" id="shortcut" spellcheck="false" autocomplete="off" placeholder="Ctrl+Shift+F" />
+          </label>
+        </div>
+        <p class="help">
+          Works in normal text fields. Password, email, number and code-editor fields are never touched.
+        </p>
+        <label class="field">
+          <span>Excluded sites — one per line.</span>
+          <textarea id="fixer-excludedSites" rows="4" spellcheck="false" placeholder="docs.google.com&#10;notion.so"></textarea>
+        </label>
+      </section>
+
+      <footer>
+        <button type="button" id="reset">Reset to defaults</button>
+        <span class="muted" id="version"></span>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

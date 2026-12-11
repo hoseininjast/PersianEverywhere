@@ -27,9 +27,9 @@ if (!CHROME) throw new Error('Chrome not found; set CHROME=/path/to/chrome');
 const SHOTS = [
   ['docs/images/banner.png', '/docs/scenes/banner.html', 1280, 640, 2],
   ['docs/images/before-after.png', '/docs/scenes/before-after.html', 1280, 640, 2],
-  ['docs/images/popup-light.png', '/popup/index.html?tab=https://github.com/', 364, 594, 2],
-  ['docs/images/popup-dark.png', '/popup/index.html?tab=https://github.com/', 364, 594, 2, true],
-  ['docs/images/options.png', '/options/index.html', 820, 1240, 2],
+  ['docs/images/popup-light.png', '/popup/index.html?tab=https://github.com/', 364, 724, 2],
+  ['docs/images/popup-dark.png', '/popup/index.html?tab=https://github.com/', 364, 724, 2, true],
+  ['docs/images/options.png', '/options/index.html', 820, 1846, 2],
   ['store/images/screenshot-1-pages.png', '/docs/scenes/store-1.html', 1280, 800, 1],
   ['store/images/screenshot-2-popup.png', '/docs/scenes/store-2.html', 1280, 800, 1],
   ['store/images/screenshot-3-options.png', '/docs/scenes/store-3.html', 1280, 800, 1],

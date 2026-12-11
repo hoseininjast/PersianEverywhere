@@ -23,13 +23,16 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Build the publishable packages
+        run: npm run build:packages
       - run: npm run build
       - name: Lint the Firefox build with Mozilla's linter
         run: npm run lint:firefox
-      - run: node scripts/package.mjs
+      - name: Package the extension zips
+        run: npm run package -w apps/extension
 
       - uses: actions/upload-artifact@v4
         with:
-          name: shamsi-dator-${{ github.sha }}
+          name: persian-everywhere-${{ github.sha }}
           path: release/*.zip
           if-no-files-found: error

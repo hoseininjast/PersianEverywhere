@@ -4,8 +4,8 @@
 // BroadcastChannel, like chrome.storage.onChanged does across contexts.
 (() => {
   if (window.chrome?.runtime?.id) return; // A real extension context.
-  const KEY = 'shamsi-dator-demo-storage';
-  const channel = new BroadcastChannel('shamsi-dator-demo');
+  const KEY = 'persian-everywhere-demo-storage';
+  const channel = new BroadcastChannel('persian-everywhere-demo');
   const listeners = new Set();
   const read = () => JSON.parse(localStorage.getItem(KEY) || '{}');
   const notify = (changes) => listeners.forEach((fn) => fn(changes, 'sync'));

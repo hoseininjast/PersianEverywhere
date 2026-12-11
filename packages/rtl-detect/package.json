@@ -1,0 +1,50 @@
+{
+  "name": "@persian-everywhere/rtl-detect",
+  "version": "1.0.0",
+  "description": "Detect Persian/Arabic text and apply RTL direction + Persian font (Vazirmatn). Framework-free core.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hoseininjast/PersianEverywhere.git",
+    "directory": "packages/rtl-detect"
+  },
+  "keywords": [
+    "persian",
+    "farsi",
+    "rtl",
+    "right-to-left",
+    "bidi",
+    "vazirmatn",
+    "font",
+    "text-direction"
+  ],
+  "author": "Hosein",
+  "sideEffects": false
+}

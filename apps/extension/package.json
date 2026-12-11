@@ -1,0 +1,29 @@
+{
+  "name": "persian-everywhere-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Persian Everywhere - browser extension app (Chrome/Firefox) built from the workspace packages.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/package.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@persian-everywhere/jalali-dates": "*",
+    "@persian-everywhere/rtl-detect": "*",
+    "@persian-everywhere/text-fixer": "*"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "fflate": "^0.8.4",
+    "jsdom": "^27.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

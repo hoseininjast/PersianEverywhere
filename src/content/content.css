@@ -1,7 +1,0 @@
-/* Dotted underline for converted dates (CSS Custom Highlight API).
-   Loaded from the manifest, so it is not affected by the page's CSP. */
-::highlight(shamsi-dator) {
-  text-decoration: underline dotted;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}

@@ -1,0 +1,7 @@
+{
+  "extName": { "message": "Persian Everywhere – Shamsi dates, RTL and Persian typing" },
+  "extShortName": { "message": "Persian Everywhere" },
+  "extDescription": {
+    "message": "Shows Gregorian dates in the Jalali (Shamsi) calendar, fixes Arabic/Persian typing (ي→ی, ك→ک, digits, punctuation), and applies right-to-left direction with the Vazirmatn font to Persian text."
+  }
+}
